@@ -21,7 +21,7 @@ If your laptop and the Lunabot are on the **router's network** (currently `Team_
 ssh lunabot@ubuntu.local
 ```
 
-If you are not currently connected to the router, use the following commands (applies to laptop terminal and Lunabot Jetson Nano):
+If the bot is not currently connected to the router, use the following commands via ut-open (applies to laptop terminal and Lunabot Jetson Nano):
 
 ```bash
 nmcli device wifi list
