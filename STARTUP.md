@@ -47,7 +47,7 @@ source ~/lunabot-2027.2/Lunabot-2027/install/setup.bash    # source our built co
 Then start the LiDAR and SLAM:
 
 ```bash
-ros2 launch lunabot_bringup lidar.launch.py    # Use one of the launch.py files
+ros2 launch lunabot_bringup launch.py    # Use one of the launch.py files
 ```
 
 > `lidar.launch.py` will likely be merged with launch.py into one launch file soon. This will be updated to match.
