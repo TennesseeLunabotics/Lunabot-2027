@@ -1,8 +1,11 @@
 #include <rclcpp/rclcpp.hpp>
-#include <std_msgs/msg/string.hpp>
+#include <sensor_msgs/msg/detail/point_cloud2__struct.hpp>
+#include <sensor_msgs/msg/point_cloud2.hpp>
 
-class LiderFilter : public rclcpp::Node {
+class LidarFilter : public rclcpp::Node {
     public:
-        LiderFilter();
+        LidarFilter();
     private:
+        void filter_callback(const sensor_msgs::msg::PointCloud2::ConstSharedPtr);
+        rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr lidar_subscription;
 };
