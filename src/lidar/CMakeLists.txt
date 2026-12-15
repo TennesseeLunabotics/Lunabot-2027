@@ -32,6 +32,7 @@ link_directories(
 add_definitions(${PCL_DEFINITIONS})
 
 add_executable(lidar_node src/lidar_node.cpp)
+add_executable(lidar_filter src/lidar_filter.cpp)
 
 target_link_libraries( lidar_node 
   ${Boost_SYSTEM_LIBRARY}
@@ -54,9 +55,22 @@ ament_target_dependencies(lidar_node
   geometry_msgs
 )
 
+ament_target_dependencies(lidar_filter
+  rclcpp
+  sensor_msgs
+  robot_common
+  pcl_conversions # required by lidar sdk
+  tf2_ros
+  geometry_msgs
+)
+
 # Install the executable so ROS 2 can find it using `ros2 run lidar lidar_node`
 install(TARGETS lidar_node
   DESTINATION lib/${PROJECT_NAME}
+)
+
+install(TARGETS lidar_filter
+  DESTINATION lib/${PROJECT_NAME} 
 )
 
 if(BUILD_TESTING)
