@@ -1,0 +1,28 @@
+mapping_node:
+  ros__parameters:
+    # ---- Topics & frames ----
+    cloud_topic: "unilidar/cloud"
+    map_frame: "map"
+    grid_map_topic: "cost_map"          # grid_map_msgs/GridMap, view in RViz
+    occupancy_topic: "traversability_grid"   # nav_msgs/OccupancyGrid of the cost layer, for Nav2
+
+    # ---- Map geometry ----
+    resolution: 0.05        # m per cell
+    map_length_x: 12.0      # m. Make the map big enough to cover the whole arena
+    map_length_y: 12.0      # m  from wherever SLAM's map origin (the start pose) ends up.
+    map_center_x: 0.0       # m, map center in map_frame
+    map_center_y: 0.0
+
+    # ---- Scan buffer / fusion ----
+    buffer_time: 1.0        # s of scans merged into each update
+    min_points: 3           # points a cell needs in one window before its height is used
+    fusion_alpha: 0.5       # 1.0 = newest window overwrites, lower = smoother but slower to react
+    update_rate: 5.0        # Hz
+    min_range: 0.3          # m, drops returns off the robot body
+    max_range: 6.0          # m, drops far, sparse returns
+    tf_timeout: 0.05        # s to wait for map->lidar TF per scan
+
+    # ---- Traversability ----
+    max_slope_deg: 20.0     # steeper = lethal
+    max_step: 0.15          # m; must stay above the step a max slope produces over the radius (~0.11 m)
+    traversability_radius: 0.15  # m neighborhood for plane fit and step
